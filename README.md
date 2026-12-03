@@ -1,19 +1,8 @@
-# Dynamic-table-creator
-<h1 align="center">🗄️ Gestor de Tablas Dinámicas - Academic SQL</h1>
+# 🗄️ Gestor de tablas SQLite
 
-<p align="center">
-  Aplicación de escritorio desarrollada en Python para la gestión interactiva de bases de datos SQLite, estructuración dinámicas de tablas y exportación de datos, construida con CustomTkinter.
-</p>
+Aplicación de escritorio en Python para crear tablas en SQLite, insertar y actualizar registros y exportarlos a CSV.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"/>
-  <img src="https://img.shields.io/badge/CustomTkinter-00599C?style=for-the-badge&logo=python&logoColor=white" alt="CustomTkinter"/>
-</p>
-
----
-
-## ✨ Características Principales
+## Características
 
 - 🏗️ **Creación Dinámica de Tablas:** Permite inicializar y estructurar tablas personalizadas en SQLite (`BaseDatos.db`) orientadas a gestión de datos y registros (socios, planes, pesos, proteínas, asistencias).
 - 📝 **Inserción de Registros:** Ventana modal interactiva (*Toplevel*) para agregar nuevos datos de forma limpia y controlada.
@@ -21,11 +10,39 @@
 - 🗑️ **Gestión y Limpieza de Tablas:** Opción para eliminar tablas completas (`DROP TABLE`) y reiniciar secuencias de autoincremento.
 - 💾 **Exportación a CSV:** Funcionalidad para guardar el contenido visualizado de la tabla directamente en un archivo `.csv` con compatibilidad de codificación utf-8.
 
----
+## Instalación
 
-## 🛠️ Requisitos e Instalación
+```bash
+git clone https://github.com/IamNotReal12/Dynamic-table-creator.git
+cd Dynamic-table-creator
+python -m venv .venv
+# Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-1. **Asegúrate de tener Python instalado junto con las dependencias requeridas:**
-   ```bash
-   pip install customtkinter CTkTable
-2.python DataBase.py
+## Ejecución
+
+```bash
+python DataBase.py
+```
+
+## Estructura de cada tabla
+
+```sql
+CREATE TABLE nombre (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    socio       TEXT    NOT NULL,
+    plan        TEXT    NOT NULL,
+    peso_kg     REAL    NOT NULL,
+    proteina_g  INTEGER NOT NULL,
+    asistencias INTEGER DEFAULT 0
+);
+```
+
+## Limitación conocida
+
+El nombre de la tabla y del campo se insertan directamente en la consulta SQL. Es un proyecto académico: no lo uses con datos de terceros.
+
+## Licencia
+
+[MIT](LICENSE)
